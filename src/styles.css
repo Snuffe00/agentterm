@@ -1,0 +1,111 @@
+:root {
+  --bg: #1a1b1e;
+  --panel-bg: #111214;
+  --border: #2c2e33;
+  --text: #d4d4d8;
+  --muted: #8b8d94;
+  --accent: #6b9eff;
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 13px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+body { display: flex; flex-direction: column; }
+
+#toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+
+#grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.panel.focused { border-color: var(--accent); }
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+.panel-title { font-weight: 600; }
+.panel-status {
+  flex: 1;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Status colours: green = ready/done, yellow = thinking/doing, red = failed. */
+.panel { --state-color: transparent; }
+.panel[data-state="idle"],
+.panel[data-state="done"] { --state-color: #4ade80; }
+.panel[data-state="working"],
+.panel[data-state="waiting"] { --state-color: #facc15; }
+.panel[data-state="error"] { --state-color: #f87171; }
+
+.panel-status { color: var(--state-color); }
+.panel[data-state] .panel-status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--state-color);
+  vertical-align: 1px;
+}
+.panel[data-state="none"] .panel-status::before { display: none; }
+/* Claude is blocked on you (permission/question): outline the panel. */
+.panel[data-state="waiting"] { border-color: var(--state-color); }
+
+.panel-close { border: none; padding: 0 6px; color: var(--muted); }
+.panel-close:hover { color: var(--text); }
+
+.panel-term {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 0 0 6px;
+}
