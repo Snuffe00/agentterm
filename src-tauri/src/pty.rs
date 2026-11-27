@@ -16,11 +16,24 @@ struct Pty {
     master: Box<dyn MasterPty + Send>,
     writer: Box<dyn Write + Send>,
     child: Box<dyn Child + Send + Sync>,
+    shell_pid: Option<u32>,
 }
 
 #[derive(Default)]
 pub struct PtyState {
     ptys: Mutex<HashMap<u32, Pty>>,
+}
+
+impl PtyState {
+    /// (panel id, shell pid) for every live panel.
+    pub fn shell_pids(&self) -> Vec<(u32, u32)> {
+        self.ptys
+            .lock()
+            .unwrap()
+            .iter()
+            .filter_map(|(id, p)| p.shell_pid.map(|pid| (*id, pid)))
+            .collect()
+    }
 }
 
 #[derive(Clone, Serialize)]
@@ -66,6 +79,7 @@ pub fn pty_spawn(
     }
 
     let child = pair.slave.spawn_command(cmd).map_err(|e| e.to_string())?;
+    let shell_pid = child.process_id();
     drop(pair.slave);
 
     let mut reader = pair.master.try_clone_reader().map_err(|e| e.to_string())?;
@@ -101,7 +115,7 @@ pub fn pty_spawn(
         .ptys
         .lock()
         .unwrap()
-        .insert(id, Pty { master: pair.master, writer, child });
+        .insert(id, Pty { master: pair.master, writer, child, shell_pid });
     Ok(())
 }
 

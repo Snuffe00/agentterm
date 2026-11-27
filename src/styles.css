@@ -70,9 +70,18 @@ button:hover { border-color: var(--accent); }
   border-bottom: 1px solid var(--border);
   user-select: none;
 }
-.panel-title { font-weight: 600; }
+.panel-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .panel-status {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -100,6 +109,18 @@ button:hover { border-color: var(--accent); }
 .panel[data-state="none"] .panel-status::before { display: none; }
 /* Claude is blocked on you (permission/question): outline the panel. */
 .panel[data-state="waiting"] { border-color: var(--state-color); }
+
+/* Changed state while you weren't looking: tint the header until you focus it. */
+.panel.attention { border-color: var(--state-color); }
+.panel.attention .panel-header {
+  background: color-mix(in srgb, var(--state-color) 18%, transparent);
+}
+
+#attention {
+  border-color: #facc15;
+  color: #facc15;
+}
+#attention[hidden] { display: none; }
 
 .panel-close { border: none; padding: 0 6px; color: var(--muted); }
 .panel-close:hover { color: var(--text); }
