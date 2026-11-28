@@ -9,6 +9,7 @@ import {
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import "@xterm/xterm/css/xterm.css";
+import { initProgress, refreshProgress, toggleProgress } from "./progress";
 
 type PtyEvent = { kind: "output"; data: string } | { kind: "exit" };
 
@@ -32,6 +33,7 @@ interface Panel {
   status: HTMLElement;
   observer: ResizeObserver;
   title: string;
+  cwd: string | null;
   state: AgentState;
 }
 
@@ -100,6 +102,7 @@ async function createPanel(): Promise<void> {
     status: el.querySelector<HTMLElement>(".panel-status")!,
     observer,
     title: `Panel ${id}`,
+    cwd: null,
     state: "none",
   };
   panels.set(id, panel);
@@ -143,6 +146,7 @@ function onPanelFocus(id: number): void {
   focusedId = id;
   for (const p of panels.values()) p.el.classList.toggle("focused", p.id === id);
   if (document.hasFocus()) clearAttention(id);
+  refreshProgress();
 }
 
 // ---------- status & titles ----------
@@ -170,6 +174,9 @@ function setTitle({ panelId, title, cwd }: PanelTitle): void {
   panel.title = title;
   panel.titleEl.textContent = title;
   panel.titleEl.title = cwd;
+  const moved = panel.cwd !== cwd;
+  panel.cwd = cwd;
+  if (moved && panelId === focusedId) refreshProgress();
 }
 
 // ---------- alerts ----------
@@ -245,6 +252,8 @@ window.addEventListener("focus", () => {
 
 document.getElementById("new-panel")!.addEventListener("click", () => createPanel());
 attentionBtn.addEventListener("click", jumpToAttention);
+document.getElementById("toggle-progress")!.addEventListener("click", toggleProgress);
+initProgress(() => (focusedId === null ? null : (panels.get(focusedId)?.cwd ?? null)));
 
 window.addEventListener(
   "keydown",
@@ -256,6 +265,9 @@ window.addEventListener(
     } else if (e.key === "j") {
       e.preventDefault();
       jumpToAttention();
+    } else if (e.key === "p") {
+      e.preventDefault();
+      toggleProgress();
     }
   },
   { capture: true },

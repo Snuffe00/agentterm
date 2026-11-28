@@ -64,7 +64,7 @@ fn title_for(cwd: &Path) -> String {
 
 /// Finds the enclosing git work tree and its current branch (or short commit
 /// when detached) by reading `.git/HEAD` directly; worktrees are supported.
-fn git_info(cwd: &Path) -> Option<(PathBuf, String)> {
+pub(crate) fn git_info(cwd: &Path) -> Option<(PathBuf, String)> {
     for dir in cwd.ancestors() {
         let dotgit = dir.join(".git");
         let gitdir = if dotgit.is_dir() {

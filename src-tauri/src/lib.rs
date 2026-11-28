@@ -1,3 +1,4 @@
+mod progress;
 mod pty;
 mod status;
 mod title;
@@ -20,6 +21,8 @@ pub fn run() {
             pty::pty_write,
             pty::pty_resize,
             pty::pty_kill,
+            progress::progress_read,
+            progress::progress_create,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

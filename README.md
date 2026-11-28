@@ -8,6 +8,7 @@ Run several shells side by side, and each panel shows what the agent inside it i
   - 🟩 green: ready or done
   - 🟨 yellow: thinking or working (for example "Editing src/app.ts" or "Running npm test"). The panel also gets a yellow border when Claude is waiting for you.
   - 🟥 red: a tool failed
+- **Progress pane** (**Progress** button or ⌘P): shows `PROGRESS.md` from the focused panel's project, with a bar for done / in progress / to do. It falls back to `TODO.md`, `PLAN.md` or `ROADMAP.md`, and updates live while the file changes. Use `- [x]` for done, `- [~]` for in progress and `- [ ]` for to do. If the file doesn't exist, the pane offers to create one. Tip: ask Claude to keep it up to date as it works.
 
 Built with [Tauri](https://tauri.app) (Rust backend), [xterm.js](https://xtermjs.org) and [portable-pty](https://crates.io/crates/portable-pty).
 
@@ -60,6 +61,8 @@ Start Agentterm once so it writes the hook script, then start `claude` in a pane
 | `src/main.ts` | Panel grid, xterm.js terminals, status rendering |
 | `src/styles.css` | Styling and status colours |
 | `src-tauri/src/pty.rs` | One PTY/shell per panel |
+| `src/progress.ts` | Progress pane and its small markdown renderer |
+| `src-tauri/src/progress.rs` | Finds and creates the progress file |
 | `src-tauri/src/status.rs` | Status server, hook script, event → status text |
 | `PROJEKTPLAN.md` | Original project plan (Swedish) |
 
