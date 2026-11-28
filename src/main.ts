@@ -74,7 +74,13 @@ async function createPanel(): Promise<void> {
     cursorBlink: true,
     allowProposedApi: true,
     macOptionIsMeta: true,
-    theme: { background: "#111214" },
+    theme: {
+      background: "#111821",
+      foreground: "#d8e1ea",
+      cursor: "#4ade80",
+      cursorAccent: "#111821",
+      selectionBackground: "#4ade8040",
+    },
   });
   const fit = new FitAddon();
   term.loadAddon(fit);

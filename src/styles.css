@@ -1,10 +1,12 @@
 :root {
-  --bg: #1a1b1e;
-  --panel-bg: #111214;
-  --border: #2c2e33;
-  --text: #d4d4d8;
-  --muted: #8b8d94;
-  --accent: #6b9eff;
+  /* Palette from hugowestin.se */
+  --bg: #0b0f14;
+  --panel-bg: #111821;
+  --hover-bg: #16202b;
+  --border: #1f2b38;
+  --text: #d8e1ea;
+  --muted: #8a99aa;
+  --accent: #38bdf8;
   color-scheme: dark;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   font-size: 13px;
@@ -38,7 +40,7 @@ button {
   font: inherit;
   cursor: pointer;
 }
-button:hover { border-color: var(--accent); }
+button:hover { border-color: var(--accent); background: var(--hover-bg); }
 
 #grid {
   flex: 1;
